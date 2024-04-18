@@ -10,7 +10,7 @@ namespace ItsBrightEnough
         {
             if (room.Cells.Contains(pawn.pather.Destination.Cell))
             {
-                if (room.Map.glowGrid.GameGlowAt(pawn.pather.Destination.Cell) < ItsBrightEnough.Settings.JobBrightnessThreshold)
+                if (room.Map.glowGrid.GroundGlowAt(pawn.pather.Destination.Cell) < ItsBrightEnough.Settings.JobBrightnessThreshold)
                 {
                     return true;
                 }
@@ -37,7 +37,7 @@ namespace ItsBrightEnough
 
         exit:
 
-            var average = cells.Any() ? cells.Average(c => room.Map.glowGrid.GameGlowAt(c)) : 0;
+            var average = cells.Any() ? cells.Average(c => room.Map.glowGrid.GroundGlowAt(c)) : 0;
 
             return average < ItsBrightEnough.Settings.TrespassBrightnessThreshold;
         }
