@@ -12,7 +12,7 @@ namespace ItsBrightEnough
         {
             Settings = GetSettings<BrightEnoughSettings>();
             
-            new Harmony(Content.PackageIdPlayerFacing).PatchAll();
+            new Harmony(Content.PackageIdPlayerFacing).PatchAll(typeof(ItsBrightEnough).Assembly);
         }
 
         public override void WriteSettings()
